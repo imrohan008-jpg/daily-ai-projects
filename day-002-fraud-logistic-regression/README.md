@@ -44,4 +44,4 @@ python tiny_nn.py                 # neural net vs logistic regression
 python card_testing_nn.py         # two-face fraud: where the neural net wins
 python decision_tree.py           # tree from scratch vs LR vs neural net (~1 min)
 ```
-Run from this folder (later scripts import from `cost_threshold.py`, `honest_eval.py`, and `tiny_nn.py`). Fixed seeds, so results reproduce.
+Run from this folder (later scripts import from `cost_threshold.py`, `honest_eval.py`, `tiny_nn.py`, and `card_testing_nn.py`). Fixed seeds, so results reproduce.
