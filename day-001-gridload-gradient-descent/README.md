@@ -19,6 +19,12 @@ Predicts a day's peak electricity load (MW) from the day's high temperature (°F
 
 About 86% lower error than the baseline. Example predictions: 1,668 MW at 15 °F, 894 MW at 62 °F, 1,285 MW at 95 °F.
 
+## What I learned
+- How gradient descent actually works: compute the gradient of the error by hand and step downhill.
+- Without feature scaling, gradient descent crawls; standardizing made it converge in a few hundred steps.
+- Adding `temp²` let a straight-line model fit a U-shaped curve.
+- Checking against the exact least-squares answer proved my training loop was correct.
+
 ## Where it makes money
 Utilities and grid operators buy and schedule generation a day ahead. Better load forecasts mean less expensive peaker-plant and spot-market power bought at the last minute, fewer reserve over-commitments, and lower blackout risk. Retail energy suppliers use the same forecasts to hedge.
 

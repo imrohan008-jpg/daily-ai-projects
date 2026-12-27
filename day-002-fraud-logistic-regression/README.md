@@ -30,6 +30,12 @@ Flags likely fraudulent card transactions from amount, late-night timing, distan
 
 Headlines: about **90% lower fraud cost** than doing nothing ($1,140 vs $11,200, honest evaluation). And the neural net earns its place only when the data needs it: **$1,850 vs $2,908** for logistic regression on two-face fraud (wins 30 of 30 seeds), but no gain on near-linear data.
 
+## What I learned
+- Accuracy is misleading on rare events; dollars lost is the metric a business cares about.
+- Tuning the threshold on the test set inflates results; a separate validation set keeps it honest.
+- One random split can be lucky, so I check results over 30 seeds.
+- A neural net only beats logistic regression when the pattern is truly nonlinear.
+
 ## Where it makes money
 Card issuers, payment processors, and online merchants lose money on every missed fraud (chargebacks, fees) and on every false decline (lost sales, angry customers). Setting the alert threshold by cost rather than by accuracy is how fraud teams decide how aggressive to be.
 
