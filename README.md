@@ -19,6 +19,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 013 | Tool-Using Agent — learned router | SYNTHETIC | Router accuracy 1.000 vs 0.306 always-one-tool (template data) | [day-013](day-013-tool-routing-agent/) |
 | 014 | Customer Lifetime Value — RFM + gradient boosting | SYNTHETIC | MAE $33.4 vs $77.6 baseline; top 10% capture 59% of revenue vs 48% | [day-014](day-014-customer-lifetime-value/) |
 | 016 | N-gram Language Model + Autocomplete | REAL (20 Newsgroups) | Perplexity 299.0 vs 502.6 unigram; top-3 next word 0.281 vs 0.166 | [day-016](day-016-ngram-language-model/) |
+| GridPulse v2 | Day-ahead electricity demand forecaster (PJM + PECO zone) | REAL (EIA-930 hourly load, Open-Meteo weather, Dec 2025-Nov 2026 test) | PECO MAPE 3.25% vs 10.92% seasonal baseline; with PJM forecast as input 1.76% vs 2.01% corrected PJM | [gridpulse-v2](gridpulse-v2-pjm-load-forecaster/) |
 
 Missing day numbers are projects that didn't clearly beat their baseline, so I left them out.
 
