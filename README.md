@@ -10,6 +10,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 002 | Card Fraud Detector — logistic regression, cost thresholds, neural net, tree | SYNTHETIC | Fraud cost $1,140 vs $11,200 never-flag; neural net $1,850 vs LR $2,908 on nonlinear fraud (30/30 seeds) | [day-002](day-002-fraud-logistic-regression/) |
 | 004 | Recommender — matrix factorization | SYNTHETIC | RMSE 0.565 vs 1.223 item average (−54%); top-10 truly liked 0.98 vs 0.53 | [day-004](day-004-recommender-matrix-factorization/) |
 | 005 | Semantic Search — TF-IDF and LSA embeddings | REAL (20 Newsgroups) | Precision@10 0.687 vs 0.206 random (3.3×) | [day-005](day-005-semantic-search/) |
+| 006 | GridPulse County Outage Forecaster — 6 hours ahead | REAL (EAGLE-I outages + NWS alerts, 320 counties, 2018-24) | PR-AUC 0.551 vs 0.471 best persistence baseline (2023-24 held-out) | [day-006](day-006-gridpulse-outage-forecaster/) |
 | 007 | Anomaly Detection — z-score, Mahalanobis, Isolation Forest | REAL (breast cancer) | AUC 0.948 vs 0.592 random; no clear winner among methods over 20 seeds | [day-007](day-007-anomaly-detection/) |
 | 008 | Ad CTR Prediction — one-hot + feature crosses | SYNTHETIC | Log loss 0.2024 vs 0.2210 baseline (oracle 0.2012); AUC 0.702 | [day-008](day-008-ad-ctr-prediction/) |
 | 010 | Demand Forecasting — lag features, stockout cost | SYNTHETIC | MAE 4.89 vs 7.41 seasonal naive; daily cost $11.22 vs $18.60 | [day-010](day-010-demand-forecasting/) |

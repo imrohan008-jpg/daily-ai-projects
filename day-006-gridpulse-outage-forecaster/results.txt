@@ -1,0 +1,68 @@
+DATA: EAGLE-I (figshare 10.6084/m9.figshare.24237376) + IEM NWS VTEC archive
+Region: PA, NJ, NY, DE, MD, OH, WV | counties: 320 | hours 2018-01-01..2024-12-31 UTC
+County-hours total: 19637760 | missing (masked): 1.37% | rows usable (hour t observed & label known): 18958185
+Target: any hour in t+1..t+6 with customers out >= max(1% of county customers, 100)
+  train 2018-21  rows  10573824  positive rate 0.0396
+  val 2022       rows   2801725  positive rate 0.0399
+  test 2023-24   rows   5582636  positive rate 0.0377
+
+VALIDATION (2022) PR-AUC used for tuning:
+  logreg C=0.01                          0.5189
+  logreg C=0.1                           0.5190
+  logreg C=1                             0.5190
+  gboost lr=0.05 leaves=31 iters=500     0.5455
+  gboost lr=0.1 leaves=31 iters=500      0.5450
+  gboost lr=0.1 leaves=63 iters=500      0.5443
+
+TEST 2023-2024, all usable county-hours (n=5582636, positives 3.769%). recall@1% = share of next-6h significant outages caught when flagging the top 1% of county-hours
+model                                   PR-AUC ROC-AUC  recall@1%   prec@1% |    flag%   recall precision
+(a) severe warning active               0.0542  0.5268      0.062     0.233 |    0.69%    0.059    0.319
+(b) persistence: significant now        0.3721  0.7112      0.218     0.821 |    1.95%    0.426    0.823
+(b') persistence: rank by % out now     0.4708  0.7715      0.235     0.887 | 
+logistic regression                     0.5223  0.8487      0.237     0.893 | 
+gradient boosting                       0.5511  0.8595      0.250     0.942 | 
+  (right-hand columns: the binary baseline at its own natural alert rate)
+  ceiling: with 3.77% positives, flagging 1% of rows can catch at most 0.265 of them
+
+TEST 2023-2024, ONSET subset: county not significant at hour t (n=5473689, positives 2.207%)
+model                                   PR-AUC ROC-AUC  recall@1%   prec@1% |    flag%   recall precision
+(a) severe warning active               0.0304  0.5226      0.054     0.119 |    0.58%    0.050    0.189
+(b') rank by % out now                  0.0477  0.6052      0.059     0.130 | 
+logistic regression                     0.1066  0.7399      0.109     0.240 | 
+gradient boosting                       0.1216  0.7586      0.122     0.268 | 
+  ceiling: flagging 1% of these rows can catch at most 0.453 of positives
+
+TOP FEATURES (gradient boosting, permutation importance = drop in validation PR-AUC):
+  frac_out_now                 0.1155
+  sig_now                      0.0552
+  county_sig_rate              0.0249
+  region_share_sig_now         0.0150
+  hour_local                   0.0127
+  region_share_severe          0.0092
+  county_log_customers         0.0053
+  frac_change_3h               0.0047
+  frac_change_1h               0.0043
+  warn_WI.Y                    0.0042
+  n_advisories_Y               0.0038
+  n_watches_A                  0.0033
+  month                        0.0032
+  county_p99_frac              0.0023
+  n_warnings_W                 0.0021
+
+WARNING TYPES, logistic-regression coefficients (standardized; + raises risk):
+  warn_WI.Y      +0.162
+  warn_HW.W      +0.145
+  pending_WI.Y   +0.113
+  warn_SV.A      +0.110
+  warn_SV.W      +0.081
+  warn_TO.A      +0.067
+  pending_HW.W   +0.056
+  warn_IS.W      +0.049
+  warn_WS.W      +0.045
+  warn_HT.Y      +0.025
+  warn_WW.Y      +0.024
+  warn_BZ.W      +0.021
+  ...lowest: pending_FR.Y -0.03, warn_FL.W -0.03, warn_FR.Y -0.03, warn_FZ.W -0.03
+
+Chosen configs: logreg C=1 ; gboost lr=0.05 leaves=31 iters=500 (picked on 2022 PR-AUC, refit on 2018-2022)
+Note: models trained on all positives + 10% of negatives, so probabilities are not calibrated; all metrics above are ranking metrics. Runtime 650s.
