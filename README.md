@@ -20,6 +20,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 014 | Customer Lifetime Value — RFM + gradient boosting | SYNTHETIC | MAE $33.4 vs $77.6 baseline; top 10% capture 59% of revenue vs 48% | [day-014](day-014-customer-lifetime-value/) |
 | 016 | N-gram Language Model + Autocomplete | REAL (20 Newsgroups) | Perplexity 299.0 vs 502.6 unigram; top-3 next word 0.281 vs 0.166 | [day-016](day-016-ngram-language-model/) |
 | GridPulse v2 | Day-ahead electricity demand forecaster (PJM + PECO zone) | REAL (EIA-930 hourly load, Open-Meteo weather, Dec 2025-Nov 2026 test) | PECO MAPE 3.25% vs 10.92% seasonal baseline; with PJM forecast as input 1.76% vs 2.01% corrected PJM | [gridpulse-v2](gridpulse-v2-pjm-load-forecaster/) |
+| Loss-shaping replication | Reproduced Penn ESE ICML 2024 loss-shaping constraints; extended to PECO peak-hour load | REAL (ETTh1; EIA-930 PECO 2025-26 test) | ETTh1 336-step MSE 0.509 to 0.477 (-6.4%); PECO 4-8 pm error 4.43% to 4.28%, every seed | [loss-shaping](loss-shaping-replication-peco/) |
 
 Missing day numbers are projects that didn't clearly beat their baseline, so I left them out.
 
