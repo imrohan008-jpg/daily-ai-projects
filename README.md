@@ -20,6 +20,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 016 | N-gram Language Model + Autocomplete | REAL (20 Newsgroups) | Perplexity 299.0 vs 502.6 unigram; top-3 next word 0.281 vs 0.166 | [day-016](day-016-ngram-language-model/) |
 | 018 | Learning to Rank — pairwise RankNet, NDCG | SYNTHETIC | NDCG@5 0.856 vs 0.658 text-match-only (random 0.284); plain pairwise 0.808 did not beat pointwise 0.820 | [day-018](day-018-learning-to-rank/) |
 | 019 | LoRA Fine-Tuning from scratch — low-rank adaptation | REAL digits + SYNTHETIC shift | Accuracy 0.950 vs 0.685 frozen using 384 params (8%); full fine-tune 0.953 | [day-019](day-019-lora-finetuning/) |
+| 020 | Uplift Modeling — T-learner, coupon targeting | SYNTHETIC | +23.6 incremental purchases/1000 (top 30%) vs -4.3 random, -6.7 buy-probability model | [day-020](day-020-uplift-modeling/) |
 
 Missing day numbers are projects that didn't clearly beat their baseline, so I left them out.
 
