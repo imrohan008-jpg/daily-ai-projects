@@ -21,6 +21,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 018 | Learning to Rank — pairwise RankNet, NDCG | SYNTHETIC | NDCG@5 0.856 vs 0.658 text-match-only (random 0.284); plain pairwise 0.808 did not beat pointwise 0.820 | [day-018](day-018-learning-to-rank/) |
 | 019 | LoRA Fine-Tuning from scratch — low-rank adaptation | REAL digits + SYNTHETIC shift | Accuracy 0.950 vs 0.685 frozen using 384 params (8%); full fine-tune 0.953 | [day-019](day-019-lora-finetuning/) |
 | 020 | Uplift Modeling — T-learner, coupon targeting | SYNTHETIC | +23.6 incremental purchases/1000 (top 30%) vs -4.3 random, -6.7 buy-probability model | [day-020](day-020-uplift-modeling/) |
+| 022 | Drift Monitoring — PSI, drift-triggered retraining | SYNTHETIC | Mean AUC 0.856 drift-triggered vs 0.845 calendar vs 0.683 never retrain | [day-022](day-022-drift-monitoring/) |
 
 Missing day numbers are projects that didn't clearly beat their baseline, so I left them out.
 
