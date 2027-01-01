@@ -22,6 +22,7 @@ Small machine-learning projects, one per day. Each one is kept only if it ran cl
 | 019 | LoRA Fine-Tuning from scratch — low-rank adaptation | REAL digits + SYNTHETIC shift | Accuracy 0.950 vs 0.685 frozen using 384 params (8%); full fine-tune 0.953 | [day-019](day-019-lora-finetuning/) |
 | 020 | Uplift Modeling — T-learner, coupon targeting | SYNTHETIC | +23.6 incremental purchases/1000 (top 30%) vs -4.3 random, -6.7 buy-probability model | [day-020](day-020-uplift-modeling/) |
 | 022 | Drift Monitoring — PSI, drift-triggered retraining | SYNTHETIC | Mean AUC 0.856 drift-triggered vs 0.845 calendar vs 0.683 never retrain | [day-022](day-022-drift-monitoring/) |
+| 023 | Vector Search — LSH approximate nearest neighbors | REAL (20 Newsgroups) | Recall@10 0.780 checking 3.9% of vectors vs 0.038 for a random subset | [day-023](day-023-ann-lsh-vector-search/) |
 
 Missing day numbers are projects that didn't clearly beat their baseline, so I left them out.
 
